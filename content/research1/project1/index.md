@@ -100,7 +100,7 @@ The result covers, for example, Seifert fibered manifolds whose exceptional fibe
 
 ## Project 2: Seifert cobordisms and the Chen–Yang volume conjecture
 
-*Joint with Renaud Detcherry and Efstratia Kalfagianni.* [arXiv:2505.01546](https://arxiv.org/abs/2505.01546) · Submitted to the *Journal of the London Mathematical Society*
+*Joint with Renaud Detcherry and Efstratia Kalfagianni.* [arXiv:2505.01546](https://arxiv.org/abs/2505.01546) · *Journal of the London Mathematical Society*, [doi:10.1112/jlms.70760](https://doi.org/10.1112/jlms.70760)
 
 Most results in this area rely on direct analytic estimates. Since the Witten–Reshetikhin–Turaev invariants carry the structure of a TQFT, it is natural to ask whether that structure, together with 3-manifold topology, can replace brute-force analysis. We studied how the conjecture behaves when a Seifert fibered manifold $S$ is glued to a manifold $M$ with toroidal boundary. Decomposing $S$ into elementary cobordisms and bounding the operator norms of the associated TQFT maps, we showed that **the volume conjecture is closed under this gluing operation.** As applications, the conjecture holds for:
 
@@ -110,9 +110,13 @@ Most results in this area rely on direct analytic estimates. Since the Witten–
 
 ---
 
-## Project 3: Gluing figure-eight knot complements (in preparation)
+## Project 3: Asymptotics of Turaev–Viro invariants and PSL₂(ℂ)-representation volumes
 
-*Joint with Ka Ho Wong and Efstratia Kalfagianni.*
+*Joint with Efstratia Kalfagianni and Ka Ho Wong.* [arXiv:2612.03121](https://arxiv.org/abs/2612.03121) · Submitted for publication
+
+We give conditions under which the conjecture is preserved when two knot complements are glued along their boundary tori. The current version proves the conjecture for **every gluing of two figure-eight knot exteriors, and of a figure-eight knot exterior and a trefoil exterior.** Apart from doubles, these are the first closed 3-manifolds with nontrivial toroidal decompositions for which the conjecture has been verified. We also show that their maximal $PSL_2(\mathbb{C})$-representation volumes are strictly smaller than their simplicial volumes. For some of them, every $PSL_2(\mathbb{C})$-representation has volume zero, while the Turaev–Viro invariants still detect the full simplicial volume.
+
+The earlier version of this project treated gluings by Dehn twists using Ohtsuki's method:
 
 Every extension of Ohtsuki's method so far concerns surgeries or fillings on a single knot complement, so manifolds obtained by gluing two hyperbolic knot complements are a natural next step. Let $M_p$ be the closed 3-manifold obtained by gluing two figure-eight knot complements along their boundary tori by $p$ positive Dehn twists, so that $\mathrm{Vol}(M_p) = 2\,\mathrm{Vol}(4_1) \approx 4.0598$. Using Ohtsuki's method (Poisson summation and multivariable saddle-point analysis), we obtained the asymptotic expansion of the invariants and **proved the volume conjecture for $M_p$ for every $p \in \mathbb{Z}$.**
 
@@ -127,13 +131,23 @@ A Python implementation I developed, which computes the growth rate for $r$ up t
 
 ---
 
+## Ongoing project: weaving links
+
+As part of the Volume Conjecture and Beyond working group at the IPAM Long Program (UCLA, 2026), I am working on the Turaev–Viro invariants volume conjecture for the weaving links $W(3, m)$.
+
+---
+
 ## Future directions
 
 **Closed Seifert fibered manifolds and lens spaces.** For general closed Seifert fibered 3-manifolds, including lens spaces and small Seifert fibered spaces, the conjecture remains open. I plan to develop an approach that simplifies the invariants directly, without passing to the double, starting with small Seifert fibered manifolds with three exceptional fibers.
 
 **Hyperbolic cobordisms.** Can the TQFT operator methods from Project 2 be pushed to gluings along hyperbolic pieces, which carry volume and must add to the growth rate? Can the argument be extended to Seifert pieces with a single boundary component?
 
-**Beyond the figure-eight knot.** Can Ohtsuki's method be adapted to prove the mixed figure-eight/trefoil case, and can the figure-eight knot be replaced by other hyperbolic knots, such as the $5_2$ knot?
+**Beyond the figure-eight knot.** For Project 3, the mixed figure-eight/trefoil case is now settled. Can the figure-eight knot be replaced by other hyperbolic knots for which Ohtsuki's method is available, such as the $5_2$ knot?
+
+**A geometric understanding of Ohtsuki's method.** In Project 3, the growth rate comes from the critical value of a potential function. In known cases, the critical point equations correspond to the hyperbolicity equations of an ideal triangulation, and the asymptotics can be expressed through the Neumann–Zagier potential function. I aim to understand this correspondence for gluings such as $M_p$, and in particular how the gluing of two hyperbolic pieces appears on the Neumann–Zagier side.
+
+**New invariants that encode geometry.** During the IPAM program, I came across McPhail-Snyder's holonomy invariants, a newer way to construct quantum invariants that encode geometric information through the representation. I aim to relate these constructions to the volume conjecture, and to see whether they could lead to a new version of the conjecture in which the representation, such as the holonomy of the hyperbolic structure, enters the invariant directly.
 
 **Computation and software.** I plan to release my code as a documented open-source package for Reshetikhin–Turaev and Turaev–Viro invariants of gluings at large $r$, and to use it for systematic experiments where no theorem exists yet. This work is well suited to undergraduate and beginning graduate projects: the invariants are elementary to define, and the results can be checked immediately against geometry.
 

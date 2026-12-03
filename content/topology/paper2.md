@@ -6,8 +6,10 @@ authors:
   - "S. Marasinghe"
 year: 2025
 weight: 2
-status: "To appear in the Journal of the London Mathematical Society"
+status: "Journal of the London Mathematical Society"
 links:
+  - name: "DOI"
+    url: "https://doi.org/10.1112/jlms.70760"
   - name: "arXiv"
     url: "https://arxiv.org/abs/2505.01546"
   - name: "PDF"

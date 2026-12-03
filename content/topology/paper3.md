@@ -1,9 +1,15 @@
 ---
-title: "Gluing of two hyperbolic 3-manifolds and the generalized Turaev–Viro invariants volume conjecture"
+title: "Asymptotics of Turaev–Viro invariants and PSL₂(ℂ)-representation volumes"
 authors:
+  - "E. Kalfagianni"
   - "S. Marasinghe"
   - "K. H. Wong"
-  - "E. Kalfagianni"
+year: 2026
 weight: 3
-status: "In preparation"
+status: "Submitted for publication"
+links:
+  - name: "arXiv"
+    url: "https://arxiv.org/abs/2612.03121"
+  - name: "PDF"
+    url: "https://arxiv.org/pdf/2612.03121"
 ---
