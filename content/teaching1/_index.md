@@ -58,10 +58,14 @@ universities:
           - name: "MTH 234 – Multivariable Calculus 3"
             mode: "In-person"
             semester: "Fall 2023, Spring 2024"
+            url: "/teaching1/instructor/mth234/"
             description:
               - "Implemented a modified flipped classroom in a 32-student section."
               - "Used pre-class videos with graded readiness quizzes to prepare students."
               - "Blended instruction with collaborative group work for active learning."
+            documents:
+              - label: "Sample Lesson Plan"
+                url: "/docs/mth234_lesson_plan_functions_of_two_variables.pdf"
 
           - name: "MTH 101 – Quantitative Literacy 1"
             mode: "Online"
@@ -124,6 +128,11 @@ universities:
             description:
               - "Designed worksheets and assessments to support cooperative group learning in a high-enrollment gateway course."
               - "Aimed to increase student engagement and make the course more approachable."
+            documents:
+              - label: "Worksheet: Linear Equations & Inequalities"
+                url: "/docs/mth103a/worksheets/lesson2_linear_equations.pdf"
+              - label: "Worksheet: Function Operations"
+                url: "/docs/mth103a/worksheets/lesson4_function_operations.pdf"
 
           - name: "MTH 299 – Introduction to Proofs"
             mode: "Online"
@@ -144,6 +153,25 @@ universities:
             semester: "Fall 2023, Spring 2024"
             description:
               - "Developed original worksheets and assessment materials to encourage cooperative learning."
+            documents:
+              - label: "Sample Lesson Plan"
+                url: "/docs/mth234_lesson_plan_functions_of_two_variables.pdf"
+
+          - name: "Quantum Computing Through the Lens of Knot Theory"
+            mode: "New course"
+            semester: "Designed"
+            url: "/teaching1/course-designs/"
+            description:
+              - "Interdisciplinary seminar telling the story of topological quantum computing from knots and braids to quantum gates."
+              - "Built on student-chosen, cumulative projects ending in a poster session."
+
+          - name: "Introduction to Knot Theory"
+            mode: "New course"
+            semester: "Designed"
+            url: "/teaching1/course-designs/"
+            description:
+              - "Mathematics seminar bridging to higher mathematics through knots, invariants, and open problems."
+              - "Hands-on, with string, drawing, KnotInfo, and SnapPy, and a cumulative student-chosen project."
 
           - name: "MTH 124 – Survey of Calculus 1"
             mode: "In-person"
@@ -171,7 +199,7 @@ universities:
         items:
           - text: "**Educator of the Month**, MSU Graduate School. [Read the feature article](https://grad.msu.edu/news-and-events/news/2026/11/november-eotm)."
             date: "November 2026"
-          - text: "**FAST Fellowship (Future Academic Scholars in Teaching):** a competitive teaching-as-research professional development program for STEM Ph.D. students at MSU; selected as 1 of 9 university-wide. Planned and conducted a mentored classroom research project to improve undergraduate teaching and learning."
+          - text: "**FAST Fellowship (Future Academic Scholars in Teaching):** a competitive teaching-as-research professional development program for STEM Ph.D. students at MSU; selected as 1 of 9 university-wide. Planned and conducted a mentored classroom research project on how students use AI in mathematics. [See what emerged](/teaching1/ai-study/)."
             date: "2025–2026"
           - text: "**Certification in College Teaching** (in progress), MSU Graduate School: completed all coursework, workshop, and mentored teaching requirements, including the two-day Certification in College Teaching Institute (CCTI); final teaching e-portfolio in progress."
             date: "2025–2026"
@@ -181,7 +209,7 @@ universities:
       - title: "Teaching & Education Talks"
         ior: false
         items:
-          - text: "*Patterns Emerge in Students’ Use of AI in Mathematics*, FAST Fellowship Symposium, Michigan State University."
+          - text: "[*Patterns Emerge in Students’ Use of AI in Mathematics*](/teaching1/ai-study/), FAST Fellowship Symposium, Michigan State University."
             date: "April 2026"
 
   - name: "University of Peradeniya"

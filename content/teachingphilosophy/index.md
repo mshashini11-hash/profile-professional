@@ -61,6 +61,7 @@ student_voices:
       quotes:
         - "One of the main ways this course supported my learning was by allowing us to redo our work, which encouraged us to learn from our mistakes rather than be penalized for them. I also think the way the course was structured having us watch videos before class, helped reinforce the material and kept us prepared."
         - "We had portfolios due every week that helped to show what we learned. These portfolios helped to deepen my understanding of the material."
+        - "This course supported my learning because it wasn't exam based and i had oppourtunities to revise my work so I actually was motivated to try my best and learn."
         - "Quick responses to emails, efficient feedback, and availability helped me"
         - "she was very understanding and always answered my questions"
     - course: "MTH 101 – Quantitative Literacy 1"
@@ -68,4 +69,5 @@ student_voices:
         - "This course did support my learning. The organization of the class through D2L made it very easy to understand want was expected of me which ultimately helped my learning. The assignments were also listed out step-by-step which helped me learn because I knew exactly what to do which deterred confusion."
         - "Videos helped support my learning by thoroughly explaining key topics."
         - "I learned things that I can apply to my life."
+        - "Being Online Asyn. The course organization was essential for me to understand what was expected of me and how to achieve it. Moreover, the lectures and extra material provided where insightful and relevant to the topics in question. Pr. Shashini is clearly passionate and engaging even when no direct contact with the alumni was established in my case."
 ---

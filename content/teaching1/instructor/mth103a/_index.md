@@ -16,3 +16,7 @@ weight: 10
 ## Notes / Worksheets
 - Week 1 Notes: [PDF](/docs/mth103a/notes/Lesson1_Obj_A1_A2%202.pdf)
 - Worksheet 1: [PDF](/docs/mth103a/worksheets/ws1.pdf)
+- Lesson 2 – Solving Linear Equations and Inequalities (Objective A3: order of operations, linear equations, linear inequalities): [PDF](/docs/mth103a/worksheets/lesson2_linear_equations.pdf)
+- Lesson 4 – Function Operations and Inverse Functions (Objectives A5–A6: operations on and compositions of functions in all four representations): [PDF](/docs/mth103a/worksheets/lesson4_function_operations.pdf)
+
+Every worksheet opens with a **Math Mood** box, a small reminder that mistakes are welcome: *"Got it wrong? That's literally how learning works. Try it. Break it. Fix it."*
