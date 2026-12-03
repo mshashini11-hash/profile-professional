@@ -29,7 +29,7 @@ subtopics:
           - title: "FAST Fellowship (Future Academic Scholars in Teaching)"
             date: "2025–2026"
             amount: "$5,000"
-            url: "https://grad.msu.edu/fast/bios"
+            url: "https://grad.msu.edu/professional-development/graduate-educator-advancement-and-teaching/teaching-communities-and-fellowships/fast"
             description: "Selected as one of nine fellows university-wide for MSU's competitive teaching-as-research professional development program for STEM Ph.D. students, which offers mentored teaching experiences, classroom research projects, and training in instructional and assessment techniques."
 
           - title: "TA Award for Excellence in Teaching"

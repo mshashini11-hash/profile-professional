@@ -36,13 +36,9 @@ profiles:
     url: 'mailto:marasin1@msu.edu'
     label: E-mail Me
   - icon: academicons/orcid
-    url: https://orcid.org/0009-0009-4104-3932  
+    url: https://orcid.org/0009-0009-4104-3932
   - icon: brands/github
     url: https://github.com/mshashini11-hash
-  - icon: brands/linkedin
-    url: https://www.linkedin.com/
-  - icon: academicons/google-scholar
-    url: https://scholar.google.com/
 
 interests:
   - Quantum and Low-Dimensional Topology

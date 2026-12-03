@@ -2,16 +2,6 @@
 title: "Teaching Portfolio"
 layout: teaching1
 
-# Quick facts shown under the page title
-highlights:
-  - value: "6"
-    label: "Courses as Instructor of Record"
-  - value: "1,000+"
-    label: "Students in a gateway course I helped redesign"
-  - value: "20+"
-    label: "Learning assistants mentored"
-  - value: "FAST Fellow"
-    label: "1 of 9 selected university-wide, 2025–2026"
 
 universities:
   - name: "Michigan State University"
@@ -199,7 +189,7 @@ universities:
         items:
           - text: "**Educator of the Month**, MSU Graduate School. [Read the feature article](https://grad.msu.edu/news-and-events/news/2026/11/november-eotm)."
             date: "November 2026"
-          - text: "**FAST Fellowship (Future Academic Scholars in Teaching):** a competitive teaching-as-research professional development program for STEM Ph.D. students at MSU; selected as 1 of 9 university-wide. Planned and conducted a mentored classroom research project on how students use AI in mathematics. [See what emerged](/teaching1/ai-study/)."
+          - text: "**FAST Fellowship (Future Academic Scholars in Teaching):** a competitive teaching-as-research professional development program for STEM Ph.D. students at MSU; selected as 1 of 9 university-wide. Planned and conducted a mentored classroom research project on [how students use AI in mathematics](/teaching1/ai-study/)."
             date: "2025–2026"
           - text: "**Certification in College Teaching** (in progress), MSU Graduate School: completed all coursework, workshop, and mentored teaching requirements, including the two-day Certification in College Teaching Institute (CCTI); final teaching e-portfolio in progress."
             date: "2025–2026"
