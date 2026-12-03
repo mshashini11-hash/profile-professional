@@ -148,16 +148,14 @@ universities:
                 url: "/docs/mth234_lesson_plan_functions_of_two_variables.pdf"
 
           - name: "Quantum Computing Through the Lens of Knot Theory"
-            mode: "New course"
-            semester: "Designed"
+            semester: "New course design"
             url: "/teaching1/course-designs/"
             description:
               - "Interdisciplinary seminar telling the story of topological quantum computing from knots and braids to quantum gates."
               - "Built on student-chosen, cumulative projects ending in a poster session."
 
           - name: "Introduction to Knot Theory"
-            mode: "New course"
-            semester: "Designed"
+            semester: "New course design"
             url: "/teaching1/course-designs/"
             description:
               - "Mathematics seminar bridging to higher mathematics through knots, invariants, and open problems."
@@ -181,7 +179,7 @@ universities:
             date: "2024"
           - text: "**Instructional Mentoring Lead TA for undergraduate learning assistants:** observed 20+ ULAs over a semester and provided structured verbal and written feedback on teaching practices."
             date: "2022–2024"
-          - text: "**RTG MSU Summer Topology Program:** mentored two undergraduate students on quantum invariants through a knot-theoretic approach, meeting four days a week over five weeks and guiding them from foundational concepts to a final research presentation. Supervised their mathematical writing and LaTeX skills, and coached them in preparing individual write-ups and presentations."
+          - text: "**RTG MSU Summer Topology Program:** mentored two undergraduate students on quantum invariants through a knot-theoretic approach, meeting three days a week over five weeks and guiding them from foundational concepts to a final research presentation. Supervised their mathematical writing and LaTeX skills, and coached them in preparing individual write-ups and presentations."
             date: "Summer 2023"
 
       - title: "Teaching Professional Development"

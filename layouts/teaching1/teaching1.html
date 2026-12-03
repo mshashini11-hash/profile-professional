@@ -3,188 +3,158 @@
 <style>
   .tp {
     --tp-text: #1f2937;
-    --tp-muted: #4b5563;
+    --tp-muted: #5b6472;
+    --tp-faint: #8a93a0;
     --tp-heading: #18453B;
-    --tp-accent: #18453B;
-    --tp-accent-soft: #e8f0ed;
+    --tp-accent: #2f7a63;
+    --tp-tint: #f3f7f5;
     --tp-card: #ffffff;
-    --tp-item: #f9fafb;
-    --tp-border: #e5e7eb;
-    --tp-link: #1d4ed8;
+    --tp-link: #18453B;
     color: var(--tp-text);
   }
   html.dark .tp {
     --tp-text: #e5e7eb;
-    --tp-muted: #9ca3af;
+    --tp-muted: #b0b8c4;
+    --tp-faint: #8a93a0;
     --tp-heading: #a7e3cf;
     --tp-accent: #4fae8e;
-    --tp-accent-soft: rgba(79, 174, 142, 0.15);
-    --tp-card: #1f2937;
-    --tp-item: #111827;
-    --tp-border: #374151;
-    --tp-link: #60a5fa;
+    --tp-tint: rgba(79,174,142,0.08);
+    --tp-card: #1a2230;
+    --tp-link: #a7e3cf;
   }
-  .tp h2, .tp h3 { color: var(--tp-heading); }
-  .tp a { color: var(--tp-link); }
-  .tp a:hover { text-decoration: underline; }
+  .tp a { color: var(--tp-link); text-decoration: none; }
+  .tp a:hover { color: var(--tp-accent); text-decoration: none; }
 
-  .tp-highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
-  .tp-stat { background: var(--tp-card); border: 1px solid var(--tp-border); border-top: 4px solid var(--tp-accent); border-radius: 0.75rem; padding: 1rem 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-  .tp-stat-value { font-size: 1.5rem; font-weight: 800; color: var(--tp-heading); line-height: 1.2; }
-  .tp-stat-label { font-size: 0.85rem; color: var(--tp-muted); margin-top: 0.25rem; }
+  .tp-uni { margin: 0 0 3.5rem; }
+  .tp-uni-name { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--tp-heading); margin: 0 0 1.75rem; letter-spacing: -0.01em; }
 
-  .tp-uni { background: var(--tp-card); border: 1px solid var(--tp-border); border-radius: 1rem; padding: 1.5rem; margin-bottom: 2.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-  .tp-uni > h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--tp-accent-soft); }
+  .tp-position { background: var(--tp-card); border-radius: 1rem; padding: 1.75rem 2rem; margin-bottom: 1.5rem; box-shadow: 0 1px 2px rgba(16,24,40,0.04), 0 4px 16px rgba(16,24,40,0.06); scroll-margin-top: 6rem; }
+  .tp-eyebrow { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tp-accent); background: var(--tp-tint); padding: 0.3rem 0.75rem; border-radius: 999px; margin: 0 0 0.6rem; }
+  .tp-note { font-size: 0.95rem; color: var(--tp-muted); margin: 0 0 0.5rem; }
 
-  .tp-position { border-left: 4px solid var(--tp-accent); padding-left: 1.25rem; margin-bottom: 2rem; }
-  .tp-position:last-child { margin-bottom: 0; }
-  .tp-position > h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.25rem; }
-  .tp-note { font-size: 0.9rem; color: var(--tp-muted); font-style: italic; margin-bottom: 0.75rem; }
+  .tp-rows { list-style: none; padding: 0; margin: 1rem 0 0; }
+  .tp-row { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.25rem 1.75rem; padding: 0.9rem 0; }
+  .tp-row + .tp-row { margin-top: 0.15rem; }
+  .tp-when { font-size: 0.85rem; font-weight: 600; color: var(--tp-faint); line-height: 1.6; padding-top: 0.1rem; }
+  .tp-title { font-size: 1.05rem; font-weight: 650; color: var(--tp-text); line-height: 1.45; }
+  .tp a.tp-title { color: var(--tp-heading); }
+  .tp a.tp-title:hover { color: var(--tp-accent); }
+  .tp-mode { font-size: 0.85rem; font-weight: 500; color: var(--tp-faint); margin-left: 0.4rem; white-space: nowrap; }
+  .tp-bullets { list-style: none; margin: 0.4rem 0 0; padding: 0; }
+  .tp-bullets li { position: relative; padding-left: 1rem; margin: 0.2rem 0; font-size: 0.95rem; line-height: 1.6; color: var(--tp-muted); }
+  .tp-bullets li::before { content: "–"; position: absolute; left: 0; color: var(--tp-faint); }
+  .tp-desc { margin: 0.4rem 0 0; font-size: 0.95rem; line-height: 1.6; color: var(--tp-muted); }
+  .tp-text { font-size: 0.97rem; line-height: 1.65; color: var(--tp-text); }
+  .tp-text p { margin: 0; }
+  .tp-text strong { color: var(--tp-heading); font-weight: 650; }
+  .tp-docs { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 0.55rem; }
+  .tp-doc { font-size: 0.88rem; font-weight: 600; }
+  .tp-doc::before { content: "↓ "; color: var(--tp-accent); }
+  .tp-doc.tp-page::before { content: "→ "; }
 
-  .tp-list { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.75rem; }
-  .tp-course { background: var(--tp-item); border: 1px solid var(--tp-border); border-radius: 0.75rem; padding: 0.9rem 1.1rem; transition: box-shadow 0.2s, border-color 0.2s; }
-  .tp-course:hover { border-color: var(--tp-accent); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-  .tp-course-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
-  .tp-course-name { font-weight: 650; font-size: 1.05rem; color: var(--tp-text); }
-  .tp a.tp-course-name { color: var(--tp-heading); }
-  .tp-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .tp-badge { font-size: 0.75rem; font-weight: 600; padding: 0.15rem 0.6rem; border-radius: 999px; white-space: nowrap; background: var(--tp-accent-soft); color: var(--tp-heading); }
-  .tp-badge.mode { background: transparent; border: 1px solid var(--tp-border); color: var(--tp-muted); }
-  .tp-desc { margin: 0.5rem 0 0; font-size: 0.93rem; line-height: 1.6; color: var(--tp-muted); }
-  .tp-bullets { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.3rem; }
-  .tp-bullets li { position: relative; padding-left: 1.1rem; font-size: 0.93rem; line-height: 1.55; color: var(--tp-muted); }
-  .tp-bullets li::before { content: ""; position: absolute; left: 0.15rem; top: 0.6em; width: 0.4rem; height: 0.4rem; border-radius: 999px; background: var(--tp-accent); opacity: 0.75; }
-  .tp-docs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.65rem; }
-  .tp-doc { font-size: 0.8rem; font-weight: 600; padding: 0.25rem 0.7rem; border: 1px solid var(--tp-border); border-radius: 0.4rem; background: var(--tp-card); }
-  .tp-item { display: flex; gap: 1rem; justify-content: space-between; align-items: baseline; }
-  .tp-item-text { font-size: 0.95rem; line-height: 1.6; }
-  .tp-item-text p { margin: 0; }
+  /* No decorative lines on this page */
+  .tp .page-hero { border-bottom: none; padding-bottom: 1.75rem; }
+  .tp .page-hero-title::before { display: none; }
+  .tp .section-nav { border-bottom: none; box-shadow: none; }
+  .tp .custom-page-body { padding-top: 2rem; }
+  .tp { background: linear-gradient(180deg, transparent 0, var(--tp-tint) 22rem); }
+
+  @media (max-width: 640px) {
+    .tp-position { padding: 1.25rem 1.1rem; }
+    .tp-row { grid-template-columns: 1fr; gap: 0.15rem; }
+    .tp-uni-name { font-size: 1.6rem; }
+  }
 </style>
+
+
 
 <section class="custom-page min-h-screen tp">
   {{ partial "page-hero.html" (dict "title" .Title) }}
   {{ partial "section-nav.html" . }}
 
-  <!-- Content -->
   <div class="container mx-auto px-4 relative z-10 custom-page-body" style="max-width: 1000px;">
 
     {{ .Content }}
 
-    <!-- Quick facts -->
-    {{ with .Params.highlights }}
-      <div class="tp-highlights">
-        {{ range . }}
-          <div class="tp-stat">
-            <div class="tp-stat-value">{{ .value }}</div>
-            <div class="tp-stat-label">{{ .label }}</div>
-          </div>
-        {{ end }}
-      </div>
-    {{ end }}
-
-    <!-- Loop over universities -->
     {{ range $uni := .Params.universities }}
       <div class="tp-uni">
+        <h2 class="tp-uni-name">{{ .name }}</h2>
 
-        <!-- University Name -->
-        <h2>{{ .name }}</h2>
-
-        <!-- Loop over positions -->
         {{ range .positions }}
           <div class="tp-position" id="{{ anchorize (printf "%s-%s" $uni.name .title) }}" data-toc="{{ .title }}">
-
-            <!-- Position Title -->
-            <h3>{{ .title }}</h3>
+            <h3 class="tp-eyebrow">{{ .title }}</h3>
             {{ with .note }}<p class="tp-note">{{ . }}</p>{{ end }}
 
-            <!-- Courses -->
             {{ with .courses }}
-              <ul class="tp-list">
+              <ul class="tp-rows">
                 {{ range . }}
-                  <li class="tp-course">
-                    <div class="tp-course-head">
-                      {{ if .url }}
-                        <a href="{{ .url | relURL }}" class="tp-course-name">{{ .name }}</a>
-                      {{ else }}
-                        <span class="tp-course-name">{{ .name }}</span>
-                      {{ end }}
-                      <span class="tp-meta">
-                        {{ with .mode }}<span class="tp-badge mode">{{ . }}</span>{{ end }}
-                        {{ with .semester }}<span class="tp-badge">{{ . }}</span>{{ end }}
-                      </span>
+                  <li class="tp-row">
+                    <div class="tp-when">{{ .semester }}</div>
+                    <div>
+                      {{ if .url }}<a href="{{ .url | relURL }}" class="tp-title">{{ .name }}</a>{{ else }}<span class="tp-title">{{ .name }}</span>{{ end }}
+                      {{ with .mode }}<span class="tp-mode">· {{ . }}</span>{{ end }}
+                      {{ template "tp-desc" . }}
+                      {{ template "tp-docs" . }}
                     </div>
-
-                    {{ with .description }}
-                      {{ if reflect.IsSlice . }}
-                        <ul class="tp-bullets">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
-                      {{ else }}
-                        <p class="tp-desc">{{ . }}</p>
-                      {{ end }}
-                    {{ end }}
-
-                    <!-- Course documents: PDFs only show once the file is uploaded to static/ -->
-                    {{ $docs := slice }}
-                    {{ range .documents }}
-                      {{ if or (ne (path.Ext .url) ".pdf") (fileExists (printf "static%s" .url)) }}
-                        {{ $docs = $docs | append . }}
-                      {{ end }}
-                    {{ end }}
-                    {{ with $docs }}
-                      <div class="tp-docs">
-                        {{ range . }}
-                          <a href="{{ .url | relURL }}" class="tp-doc" {{ if eq (path.Ext .url) ".pdf" }}target="_blank" rel="noopener"{{ end }}>{{ .label }}</a>
-                        {{ end }}
-                      </div>
-                    {{ end }}
                   </li>
                 {{ end }}
               </ul>
             {{ end }}
 
-            <!-- Simple dated items (mentoring, development, talks) -->
             {{ with .items }}
-              <ul class="tp-list">
+              <ul class="tp-rows">
                 {{ range . }}
-                  <li class="tp-course tp-item">
-                    <div class="tp-item-text">{{ .text | markdownify }}</div>
-                    {{ with .date }}<span class="tp-badge">{{ . }}</span>{{ end }}
+                  <li class="tp-row">
+                    <div class="tp-when">{{ .date }}</div>
+                    <div class="tp-text">{{ .text | markdownify }}</div>
                   </li>
                 {{ end }}
               </ul>
             {{ end }}
 
-            <!-- Guest Lectures -->
             {{ with .guest_lectures }}
-              <ul class="tp-list">
+              <ul class="tp-rows">
                 {{ range . }}
-                  <li class="tp-course">
-                    <div class="tp-course-head">
-                      {{ if .url }}
-                        <a href="{{ .url | relURL }}" class="tp-course-name">{{ .name }}</a>
-                      {{ else }}
-                        <span class="tp-course-name">{{ .name }}</span>
-                      {{ end }}
-                      {{ with .semester }}<span class="tp-badge">{{ . }}</span>{{ end }}
+                  <li class="tp-row">
+                    <div class="tp-when">{{ .semester }}</div>
+                    <div>
+                      {{ if .url }}<a href="{{ .url | relURL }}" class="tp-title">{{ .name }}</a>{{ else }}<span class="tp-title">{{ .name }}</span>{{ end }}
+                      {{ template "tp-desc" . }}
                     </div>
-                    {{ with .description }}
-                      {{ if reflect.IsSlice . }}
-                        <ul class="tp-bullets">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
-                      {{ else }}
-                        <p class="tp-desc">{{ . }}</p>
-                      {{ end }}
-                    {{ end }}
                   </li>
                 {{ end }}
               </ul>
             {{ end }}
-
           </div>
         {{ end }}
-
       </div>
     {{ end }}
 
   </div>
 </section>
 
+{{ end }}
+
+{{ define "tp-docs" }}
+  {{ $docs := slice }}
+  {{ range .documents }}
+    {{ if or (ne (path.Ext .url) ".pdf") (fileExists (printf "static%s" .url)) }}
+      {{ $docs = $docs | append . }}
+    {{ end }}
+  {{ end }}
+  {{ with $docs }}
+    <div class="tp-docs">
+      {{ range . }}<a href="{{ .url | relURL }}" class="tp-doc{{ if ne (path.Ext .url) ".pdf" }} tp-page{{ end }}" {{ if eq (path.Ext .url) ".pdf" }}target="_blank" rel="noopener"{{ end }}>{{ .label }}</a>{{ end }}
+    </div>
+  {{ end }}
+{{ end }}
+
+{{ define "tp-desc" }}
+  {{ with .description }}
+    {{ if reflect.IsSlice . }}
+      <ul class="tp-bullets">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+    {{ else }}
+      <p class="tp-desc">{{ . }}</p>
+    {{ end }}
+  {{ end }}
 {{ end }}
