@@ -39,6 +39,8 @@ profiles:
     url: https://orcid.org/0009-0009-4104-3932
   - icon: brands/github
     url: https://github.com/mshashini11-hash
+  - icon: academicons/google-scholar
+    url: https://scholar.google.com/citations?user=9ISBUSMAAAAJ&hl=en
 
 interests:
   - Quantum and Low-Dimensional Topology
