@@ -2,6 +2,9 @@
 title: "MTH 234 – Multivariable Calculus (Fall 2023, Spring 2024)"
 summary: "A modified flipped classroom, and a sample lesson plan any instructor can pick up and teach."
 weight: 20
+subtitle: "Instructor of Record · Fall 2023, Spring 2024"
+layout: course
+math: true
 ---
 
 I taught MTH 234 as instructor of record in a 32-student section, using a **modified flipped classroom**: students watch a short video and answer a one-question Understanding Check before class, so class time goes to short mini-lectures alternating with group work.

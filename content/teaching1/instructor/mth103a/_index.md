@@ -2,6 +2,8 @@
 title: "MTH 103A – College Algebra (Spring 2026)"
 summary: "Quizzes and worksheets."
 weight: 10
+subtitle: "Instructor of Record · Spring 2026"
+layout: course
 ---
 
 ## Quizzes
