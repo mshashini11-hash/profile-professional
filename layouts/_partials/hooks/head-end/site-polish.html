@@ -192,4 +192,68 @@
   .rs-link, .hm-social a, .cv-embed-btn { border: none !important; background: #eef5f2 !important; }
   html.dark .rs-link, html.dark .hm-social a, html.dark .cv-embed-btn { background: rgba(79,174,142,0.15) !important; }
   .hm-eyebrow::before, .hm-photo-frame::before { display: none !important; }
+
+  /* ============================================================
+     MINIMAL (site-wide): hierarchy by type and white space only.
+     No cards, boxes, chips, badges or shadows; one green accent.
+     ============================================================ */
+  /* Containers become plain sections */
+  .rs-card, .aw-card, .tph-intro, .tph-card, .rp-card, .nm-block, .cv-embed-card, .hm-fact, .nw-card, .ex-card, .rs-proj, .gl-item {
+    background: transparent !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; }
+  .rs-card, .aw-card, .tph-intro, .rp-card, .cv-embed-card { padding: 0 !important; margin-bottom: 4rem !important; }
+  .tph-card { padding: 0 !important; }
+  .nm-block { padding: 0 !important; margin-bottom: 3.5rem !important; }
+  .hm-fact { padding: 0 !important; }
+  .nw-card { padding: 0 !important; }
+  .ex-card { padding: 0.25rem 0 !important; }
+  .ex-card:hover, .rs-proj:hover { transform: none !important; box-shadow: none !important; }
+  .rs-proj-body { padding: 0.9rem 0 0 !important; }
+  .rs-proj img { border-radius: 0.5rem; }
+
+  /* List items: no boxes, separated by space */
+  .rs-item, .aw-item { background: transparent !important; border: none !important; border-radius: 0 !important; padding: 0 !important; }
+  .rs-list, .aw-list { gap: 1.75rem !important; }
+
+  /* Chips, badges, tags -> plain text */
+  .rs-tag, .rs-status, .rs-date, .aw-badge, .aw-badge.amount, .hm-chip, .hm-news-date, .nw-date, .nm-intro {
+    background: transparent !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+  .rs-date, .aw-badge, .aw-badge.amount, .hm-news-date, .nw-date { color: #6b7280 !important; font-weight: 500 !important; font-size: 0.88rem !important; }
+  html.dark .rs-date, html.dark .aw-badge, html.dark .aw-badge.amount, html.dark .hm-news-date, html.dark .nw-date { color: #9ca3af !important; }
+  .rs-tags, .hm-chips { gap: 0.25rem 1rem !important; }
+  .rs-tag, .hm-chip { color: #4b5563 !important; font-weight: 500 !important; }
+  html.dark .rs-tag, html.dark .hm-chip { color: #b0b8c4 !important; }
+  .rs-status { color: #4b5563 !important; font-style: italic; font-weight: 400 !important; }
+  .nm-intro { font-weight: 500 !important; }
+  .rs-note { background: transparent !important; padding: 0 !important; color: #4b5563; font-style: italic; }
+
+  /* Link buttons -> plain green links */
+  .rs-link, .cv-embed-btn { background: transparent !important; border: none !important; padding: 0 !important; margin-right: 0.9rem; color: #18453B !important; font-weight: 600 !important; font-size: 0.88rem !important; }
+  html.dark .rs-link, html.dark .cv-embed-btn { background: transparent !important; color: #a7e3cf !important; }
+  .rs-links { gap: 0 !important; }
+  .rs-proj-more, .aw-more, .rs a.rs-link { color: #18453B !important; }
+  html.dark .rs-proj-more, html.dark .rs a.rs-link { color: #a7e3cf !important; }
+
+  /* Decorative icon tiles and number circles -> plain */
+  .hm-edu-icon { background: transparent !important; width: auto !important; height: auto !important; }
+  .tph-num, .ex-icon { display: none !important; }
+  .tph-section { grid-template-columns: 1fr !important; }
+  .tph-q { background: transparent !important; padding: 0 0 0 0 !important; font-style: italic; }
+
+  /* Images: keep, without shadows */
+  .aw-photo img, .nm-tile, .nm-figure img, .gl-item img, .gl-item video { box-shadow: none !important; }
+  .nm-figure img, .gl-item img, .gl-item video { background: transparent !important; }
+
+  /* "On this page": plain list in the left corner on wide screens */
+  @media (min-width: 1100px) {
+    .toc-host { display: grid !important; grid-template-columns: 190px minmax(0, 1fr); gap: 3rem; align-items: start; max-width: 1280px !important; }
+    .toc-host > .section-nav { position: sticky; top: calc(var(--site-header-h, 64px) + 2rem); background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; border: none !important; z-index: 5; }
+    .toc-host > .section-nav .section-nav-inner { display: block; padding: 0; max-width: none; }
+    .toc-host > .section-nav .section-nav-label { display: block; margin-bottom: 0.75rem; }
+    .toc-host > .section-nav .section-nav-links { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 0.5rem; overflow: visible; }
+    .toc-host > .section-nav .section-nav-links a { background: transparent !important; padding: 0 !important; border-radius: 0 !important; font-size: 0.9rem; font-weight: 500; color: #4b5563 !important; white-space: normal; line-height: 1.35; box-shadow: none !important; }
+    .toc-host > .section-nav .section-nav-links a:hover { color: #18453B !important; }
+    .toc-host > .section-nav .section-nav-links a.active { color: #18453B !important; font-weight: 700; background: transparent !important; }
+    html.dark .toc-host > .section-nav .section-nav-links a { color: #b0b8c4 !important; }
+    html.dark .toc-host > .section-nav .section-nav-links a.active, html.dark .toc-host > .section-nav .section-nav-links a:hover { color: #a7e3cf !important; }
+  }
 </style>

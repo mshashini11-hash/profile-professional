@@ -28,6 +28,18 @@
     });
     nav.classList.add("ready");
 
+    // Wide screens: move the list into the page's content container so CSS can pin it in the left corner
+    var host = nav.nextElementSibling;
+    while (host && !(host.classList && host.classList.contains("container"))) host = host.nextElementSibling;
+    if (host) {
+      var body = document.createElement("div");
+      body.className = "toc-body";
+      while (host.firstChild) body.appendChild(host.firstChild);
+      host.appendChild(nav);
+      host.appendChild(body);
+      host.classList.add("toc-host");
+    }
+
     // Keep the bar just under the sticky site header
     var header = document.querySelector(".page-header");
     function setOffset() {
@@ -42,7 +54,8 @@
     var current = -1;
     function update() {
       // A section is "current" once its top passes just below the pinned bars (jump target + tolerance)
-      var line = nav.getBoundingClientRect().bottom + 64;
+      var wide = window.innerWidth >= 1100 && nav.parentElement.classList.contains("toc-host");
+      var line = wide ? (header ? header.getBoundingClientRect().height : 0) + 120 : nav.getBoundingClientRect().bottom + 64;
       var idx = 0;
       for (var i = 0; i < targets.length; i++) {
         if (targets[i].getBoundingClientRect().top - line <= 0) idx = i;
@@ -54,7 +67,7 @@
       links[idx].setAttribute("aria-current", "true");
       current = idx;
       var a = links[idx];
-      list.scrollTo({ left: a.offsetLeft - list.clientWidth / 2 + a.clientWidth / 2 });
+      if (!wide) list.scrollTo({ left: a.offsetLeft - list.clientWidth / 2 + a.clientWidth / 2 });
     }
     window.addEventListener("scroll", update, { passive: true });
     update();

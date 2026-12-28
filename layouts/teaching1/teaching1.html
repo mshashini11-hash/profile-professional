@@ -16,18 +16,7 @@
     --tm-faint: #8f98a4;
     --tm-green: #a7e3cf;
   }
-  .tm-wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 3.5rem; align-items: start; }
-
-  /* "On this page": plain text list pinned in the left corner */
-  .tm-toc { position: sticky; top: calc(var(--site-header-h, 64px) + 2rem); font-size: 0.9rem; }
-  .tm-toc-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tm-faint); margin: 0 0 0.75rem; }
-  .tm-toc ul { list-style: none; margin: 0; padding: 0; }
-  .tm-toc li { margin: 0.45rem 0; line-height: 1.35; }
-  .tm-toc a { color: var(--tm-muted); text-decoration: none; }
-  .tm-toc a:hover { color: var(--tm-green); }
-  .tm-toc a.active { color: var(--tm-green); font-weight: 700; }
-  @media (min-width: 901px) { .tm .section-nav { display: none !important; } }
-  @media (max-width: 900px) { .tm-wrap { grid-template-columns: 1fr; } .tm-toc { display: none; } }
+  .tm-wrap { max-width: 900px; }
 
   /* University */
   .tm-uni { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--tm-green); margin: 0 0 2.5rem; }
@@ -79,16 +68,6 @@
   <div class="container mx-auto px-4 py-12 relative z-10">
     <div class="tm-wrap">
 
-      <nav class="tm-toc" aria-label="On this page">
-        <p class="tm-toc-label">On this page</p>
-        <ul>
-          {{ range $uni := .Params.universities }}{{ range .positions }}
-            <li><a href="#{{ anchorize (printf "%s-%s" $uni.name .title) }}">{{ .title }}</a></li>
-          {{ end }}{{ end }}
-        </ul>
-      </nav>
-
-      <div>
       {{ .Content }}
 
       {{ range $uni := .Params.universities }}
@@ -129,28 +108,12 @@
           </div>
         {{ end }}
       {{ end }}
-      </div>
 
     </div>
   </div>
 </section>
 
-<script>
-  (function () {
-    var links = document.querySelectorAll(".tm-toc a");
-    if (!("IntersectionObserver" in window) || !links.length) return;
-    var byId = {};
-    links.forEach(function (a) { byId[decodeURIComponent(a.getAttribute("href").slice(1))] = a; });
-    var obs = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) { a.classList.remove("active"); });
-        var a = byId[e.target.id]; if (a) a.classList.add("active");
-      });
-    }, { rootMargin: "-25% 0px -65% 0px" });
-    document.querySelectorAll(".tm-sec").forEach(function (s) { obs.observe(s); });
-  })();
-</script>
+
 
 {{ end }}
 
