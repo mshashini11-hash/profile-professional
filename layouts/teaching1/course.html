@@ -66,9 +66,8 @@
           {{ range . }}
             <li>
               {{ with .kind }}<span class="cp-mat-kind">{{ . }}</span>{{ end }}
-              <a class="cp-mat-title" href="{{ .url | relURL }}" target="_blank" rel="noopener">{{ .title }}</a>
+              <a class="cp-mat-title" href="{{ .url | relURL }}" target="_blank" rel="noopener">{{ .title }} ↗</a>
               {{ with .description }}<p class="cp-mat-desc">{{ . | markdownify }}</p>{{ end }}
-              <a class="cp-mat-link" href="{{ .url | relURL }}" target="_blank" rel="noopener">{{ if eq (path.Ext .url) ".pdf" }}Open PDF ↗{{ else }}Open ↗{{ end }}</a>
             </li>
           {{ end }}
         </ul>
