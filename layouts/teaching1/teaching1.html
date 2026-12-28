@@ -1,236 +1,128 @@
 {{ define "main" }}
 
-{{/* Section colours, assigned in order. The Instructor of Record section (ior: true)
-     is the primary one: solid header band and larger type. Other sections get a
-     lighter tinted header so the hierarchy is visible at a glance. */}}
-{{ $palette := slice "#18453B" "#1f4e79" "#6b3a6b" "#9a4f16" "#2b6c76" "#4b5563" "#7a2e2e" }}
-
+{{/* Minimal: hierarchy by type size, weight and white space only.
+     One accent (site green) for headings and links; text is dark or gray. No boxes, chips or lines. */}}
 <style>
-  .tp {
-    --tp-text: #111827;
-    --tp-muted: #4b5563;
-    --tp-faint: #6b7280;
-    --tp-heading: #18453B;
-    --tp-card: #ffffff;
-    --tp-page: #f3f5f4;
-    color: var(--tp-text);
-    background: var(--tp-page);
+  .tm {
+    --tm-text: #1f2937;
+    --tm-muted: #4b5563;
+    --tm-faint: #6b7280;
+    --tm-green: #18453B;
+    color: var(--tm-text);
   }
-  html.dark .tp {
-    --tp-text: #f3f4f6;
-    --tp-muted: #b6bec9;
-    --tp-faint: #8f98a4;
-    --tp-heading: #a7e3cf;
-    --tp-card: #18202c;
-    --tp-page: #111821;
+  html.dark .tm {
+    --tm-text: #e5e7eb;
+    --tm-muted: #b0b8c4;
+    --tm-faint: #8f98a4;
+    --tm-green: #a7e3cf;
   }
-  .tp a { text-decoration: none; }
+  .tm-wrap { max-width: 900px; margin: 0 auto; }
 
-  /* Page chrome: no lines; the sidebar replaces the top pill bar */
-  .tp .page-hero { border-bottom: none; padding-bottom: 1.25rem; background: var(--tp-page); }
-  .tp .page-hero-title::before { display: none; }
-  .tp .section-nav { display: none !important; }
+  /* University */
+  .tm-uni { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--tm-green); margin: 0 0 2.5rem; }
+  .tm-uni:not(:first-child) { margin-top: 5rem; }
 
-  .tp-layout { max-width: 1180px; margin: 0 auto; padding: 0.5rem 1.25rem 5rem; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  /* Section: Instructor of Record, Teaching Team, ... */
+  .tm-sec { margin-bottom: 4rem; scroll-margin-top: 7rem; }
+  .tm-sec-title { font-family: "Source Serif 4", Georgia, serif; font-size: 1.6rem; font-weight: 700; color: var(--tm-green); margin: 0; }
+  .tm-note { font-size: 0.95rem; color: var(--tm-faint); margin: 0.3rem 0 0; }
 
-  /* ---------- Sidebar: the map of the page ---------- */
-  .tp-side { position: sticky; top: calc(var(--site-header-h, 64px) + 1.25rem); background: var(--tp-card); border-radius: 1rem; padding: 1.25rem 0.75rem; box-shadow: 0 1px 3px rgba(16,24,40,0.06); }
-  .tp-side-uni { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tp-faint); padding: 0 0.75rem; margin: 0 0 0.5rem; }
-  .tp-side ul + .tp-side-uni { margin-top: 1.4rem; }
-  .tp-side ul { list-style: none; margin: 0; padding: 0; }
-  .tp-side a { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.75rem; border-radius: 0.6rem; font-size: 0.92rem; font-weight: 600; color: var(--tp-text); transition: background 0.15s; }
-  .tp-side a:hover { background: var(--tp-page); }
-  .tp-side a.is-primary { font-size: 1rem; font-weight: 800; }
-  .tp-side a.active { background: var(--c); color: #fff; }
-  .tp-dot { width: 0.65rem; height: 0.65rem; border-radius: 0.2rem; background: var(--c); flex: none; }
-  .tp-side a.active .tp-dot { background: #fff; }
-  .tp-count { margin-left: auto; font-size: 0.75rem; font-weight: 700; color: var(--tp-faint); }
-  .tp-side a.active .tp-count { color: rgba(255,255,255,0.85); }
+  /* Entry: when | what */
+  .tm-list { list-style: none; margin: 1.75rem 0 0; padding: 0; }
+  .tm-item { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.25rem 2rem; }
+  .tm-item + .tm-item { margin-top: 2.25rem; }
+  .tm-when { font-size: 0.9rem; color: var(--tm-faint); line-height: 1.6; padding-top: 0.1rem; }
 
-  /* ---------- Main column ---------- */
-  .tp-uni-name { font-family: "Source Serif 4", Georgia, serif; font-size: 1.9rem; font-weight: 700; color: var(--tp-heading); margin: 0 0 1.25rem; letter-spacing: -0.01em; }
-  .tp-uni + .tp-uni { margin-top: 3.5rem; }
+  /* Topic */
+  .tm-title { font-size: 1.15rem; font-weight: 700; color: var(--tm-text); line-height: 1.4; }
+  .tm a.tm-title { color: var(--tm-text); text-decoration: none; }
+  .tm a.tm-title:hover { color: var(--tm-green); }
+  .tm-mode { font-size: 0.9rem; font-weight: 400; color: var(--tm-faint); margin-left: 0.5rem; }
 
-  /* A section is ONE bounded block: header band + its rows */
-  .tp-sec { background: var(--tp-card); border-radius: 1rem; overflow: hidden; margin-bottom: 2rem; box-shadow: 0 1px 3px rgba(16,24,40,0.07), 0 6px 20px rgba(16,24,40,0.05); scroll-margin-top: calc(var(--site-header-h, 64px) + 1rem); }
-
-  /* Secondary sections: tinted header, coloured title */
-  .tp-sec-head { background: color-mix(in srgb, var(--c) 10%, var(--tp-card)); padding: 1rem 1.75rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
-  .tp-sec-title { font-family: "Source Serif 4", Georgia, serif; font-size: 1.3rem; font-weight: 700; margin: 0; color: var(--c); }
-  html.dark .tp-sec-title { color: color-mix(in srgb, var(--c) 40%, #fff); }
-  .tp-sec-count { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tp-faint); }
-  .tp-sec-note { flex-basis: 100%; margin: 0.15rem 0 0; font-size: 0.95rem; color: var(--tp-muted); }
-
-  /* Primary section (Instructor of Record): solid band, larger type */
-  .tp-sec.is-primary { box-shadow: 0 2px 4px rgba(16,24,40,0.08), 0 12px 32px rgba(16,24,40,0.10); }
-  .tp-sec.is-primary .tp-sec-head { background: var(--c); padding: 1.5rem 1.9rem; }
-  .tp-sec.is-primary .tp-sec-title { font-size: 1.85rem; color: #fff; }
-  .tp-sec.is-primary .tp-sec-count { color: rgba(255,255,255,0.8); }
-  .tp-sec.is-primary .tp-sec-note { color: rgba(255,255,255,0.9); font-size: 1rem; }
-  .tp-sec.is-primary .tp-title { font-size: 1.25rem; }
-  .tp-sec.is-primary .tp-row { padding-top: 1.6rem; padding-bottom: 1.6rem; }
-
-  /* Rows: aligned two-column grid, zebra tint for separation (no rules) */
-  .tp-rows { list-style: none; margin: 0; padding: 0; }
-  .tp-row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.4rem 1.75rem; padding: 1.3rem 1.75rem; }
-  .tp-row:nth-child(even) { background: color-mix(in srgb, var(--c) 5%, var(--tp-card)); }
-
-  /* Type scale: when (meta) < bullets (content) < course title (topic) */
-  .tp-when { font-size: 0.88rem; font-weight: 700; color: var(--tp-faint); line-height: 1.5; padding-top: 0.25rem; }
-
-  .tp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.7rem; }
-  .tp-code { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; color: #fff; background: var(--c); padding: 0.22rem 0.6rem; border-radius: 0.4rem; white-space: nowrap; }
-  .tp-title { font-size: 1.1rem; font-weight: 700; color: var(--tp-text); line-height: 1.35; }
-  .tp a.tp-title:hover { color: var(--c); }
-  .tp a.tp-title::after { content: " ↗"; font-size: 0.85em; color: var(--c); }
-  .tp-mode { margin-left: auto; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tp-faint); background: var(--tp-page); padding: 0.2rem 0.55rem; border-radius: 999px; white-space: nowrap; }
-
-  .tp-bullets { list-style: none; margin: 0.6rem 0 0; padding: 0; }
-  .tp-bullets li { position: relative; padding-left: 1.1rem; margin: 0.3rem 0; font-size: 0.96rem; line-height: 1.6; color: var(--tp-muted); }
-  .tp-bullets li::before { content: ""; position: absolute; left: 0.1rem; top: 0.62em; width: 0.36rem; height: 0.36rem; border-radius: 50%; background: var(--c); opacity: 0.6; }
-  .tp-desc { margin: 0.5rem 0 0; font-size: 0.96rem; line-height: 1.6; color: var(--tp-muted); }
-  .tp-text { font-size: 0.97rem; line-height: 1.7; color: var(--tp-muted); }
-  .tp-text p { margin: 0; }
-  .tp-text strong { font-weight: 700; color: var(--tp-text); }
-  .tp-text a { color: var(--c); font-weight: 600; }
-  html.dark .tp-text a { color: color-mix(in srgb, var(--c) 40%, #fff); }
+  /* Content */
+  .tm-bullets { margin: 0.5rem 0 0; padding-left: 1.1rem; list-style: disc; }
+  .tm-bullets li { font-size: 0.98rem; line-height: 1.65; color: var(--tm-muted); margin: 0.2rem 0; }
+  .tm-desc { margin: 0.5rem 0 0; font-size: 0.98rem; line-height: 1.65; color: var(--tm-muted); }
+  .tm-text { font-size: 0.98rem; line-height: 1.7; color: var(--tm-muted); }
+  .tm-text p { margin: 0; }
+  .tm-text strong { color: var(--tm-text); font-weight: 700; }
+  .tm-text a { color: var(--tm-green); text-decoration: underline; text-underline-offset: 2px; }
 
   /* Materials */
-  .tp-docs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-top: 0.9rem; }
-  .tp-docs-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tp-faint); margin-right: 0.3rem; }
-  .tp a.tp-doc { font-size: 0.84rem; font-weight: 600; color: var(--c); background: color-mix(in srgb, var(--c) 10%, var(--tp-card)); padding: 0.32rem 0.8rem; border-radius: 999px; transition: background 0.15s, color 0.15s; }
-  html.dark .tp a.tp-doc { color: color-mix(in srgb, var(--c) 40%, #fff); background: color-mix(in srgb, var(--c) 30%, var(--tp-card)); }
-  .tp a.tp-doc:hover { background: var(--c); color: #fff; }
-  .tp-doc::before { content: "↓ "; }
-  .tp-doc.tp-page::before { content: "→ "; }
+  .tm-docs { margin-top: 0.6rem; font-size: 0.92rem; }
+  .tm-docs-label { color: var(--tm-faint); margin-right: 0.4rem; }
+  .tm-docs a { color: var(--tm-green); font-weight: 600; text-decoration: none; }
+  .tm-docs a:hover { text-decoration: underline; text-underline-offset: 2px; }
+  .tm-sep { color: var(--tm-faint); margin: 0 0.45rem; }
 
-  @media (max-width: 900px) {
-    .tp-layout { grid-template-columns: 1fr; gap: 1.25rem; }
-    .tp-side { position: static; padding: 1rem 0.5rem; }
-    .tp-side ul { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-    .tp-side a { padding: 0.4rem 0.7rem; font-size: 0.85rem; }
-    .tp-count { margin-left: 0.3rem; }
-  }
   @media (max-width: 640px) {
-    .tp-row { grid-template-columns: 1fr; padding: 1.15rem !important; gap: 0.3rem; }
-    .tp-sec-head, .tp-sec.is-primary .tp-sec-head { padding: 1rem 1.15rem; }
-    .tp-sec.is-primary .tp-sec-title { font-size: 1.5rem; }
-    .tp-mode { margin-left: 0; }
-    .tp-uni-name { font-size: 1.6rem; }
+    .tm-item { grid-template-columns: 1fr; }
+    .tm-uni { font-size: 1.6rem; }
   }
 </style>
 
-<section class="custom-page min-h-screen tp">
+<section class="custom-page min-h-screen tm">
   {{ partial "page-hero.html" (dict "title" .Title) }}
   {{ partial "section-nav.html" . }}
 
-  {{ with .Content }}<div class="container mx-auto px-4" style="max-width: 1180px;">{{ . }}</div>{{ end }}
+  <div class="container mx-auto px-4 py-12 relative z-10">
+    <div class="tm-wrap">
 
-  <div class="tp-layout">
+      {{ .Content }}
 
-    {{/* ---------- Sidebar ---------- */}}
-    <aside class="tp-side" aria-label="Sections">
-      {{ $i := 0 }}
       {{ range $uni := .Params.universities }}
-        <p class="tp-side-uni">{{ $uni.name }}</p>
-        <ul>
-          {{ range .positions }}
-            {{ $c := index $palette (mod $i (len $palette)) }}
-            {{ $n := add (add (len (.courses | default slice)) (len (.items | default slice))) (len (.guest_lectures | default slice)) }}
-            <li><a href="#{{ anchorize (printf "%s-%s" $uni.name .title) }}" class="{{ if .ior }}is-primary{{ end }}" style="--c: {{ $c }}"><span class="tp-dot"></span>{{ .title }}<span class="tp-count">{{ $n }}</span></a></li>
-            {{ $i = add $i 1 }}
-          {{ end }}
-        </ul>
+        <h2 class="tm-uni">{{ .name }}</h2>
+
+        {{ range .positions }}
+          <div class="tm-sec" id="{{ anchorize (printf "%s-%s" $uni.name .title) }}" data-toc="{{ .title }}">
+            <h3 class="tm-sec-title">{{ .title }}</h3>
+            {{ with .note }}<p class="tm-note">{{ . }}</p>{{ end }}
+
+            <ul class="tm-list">
+              {{ range .courses }}
+                <li class="tm-item">
+                  <div class="tm-when">{{ .semester }}</div>
+                  <div>
+                    {{ template "tm-title" . }}
+                    {{ template "tm-desc" . }}
+                    {{ template "tm-docs" . }}
+                  </div>
+                </li>
+              {{ end }}
+              {{ range .items }}
+                <li class="tm-item">
+                  <div class="tm-when">{{ .date }}</div>
+                  <div class="tm-text">{{ .text | markdownify }}</div>
+                </li>
+              {{ end }}
+              {{ range .guest_lectures }}
+                <li class="tm-item">
+                  <div class="tm-when">{{ .semester }}</div>
+                  <div>
+                    {{ template "tm-title" . }}
+                    {{ template "tm-desc" . }}
+                  </div>
+                </li>
+              {{ end }}
+            </ul>
+          </div>
+        {{ end }}
       {{ end }}
-    </aside>
 
-    {{/* ---------- Main ---------- */}}
-    <div>
-      {{ $j := 0 }}
-      {{ range $uni := .Params.universities }}
-        <div class="tp-uni">
-          <h2 class="tp-uni-name">{{ .name }}</h2>
-
-          {{ range .positions }}
-            {{ $c := index $palette (mod $j (len $palette)) }}
-            {{ $j = add $j 1 }}
-            {{ $nc := len (.courses | default slice) }}
-            {{ $ni := add (len (.items | default slice)) (len (.guest_lectures | default slice)) }}
-            <div class="tp-sec{{ if .ior }} is-primary{{ end }}" id="{{ anchorize (printf "%s-%s" $uni.name .title) }}" style="--c: {{ $c }}">
-              <div class="tp-sec-head">
-                <h3 class="tp-sec-title">{{ .title }}</h3>
-                <span class="tp-sec-count">{{ if $nc }}{{ $nc }} {{ cond (eq $nc 1) "course" "courses" }}{{ else }}{{ $ni }} {{ cond (eq $ni 1) "entry" "entries" }}{{ end }}</span>
-                {{ with .note }}<p class="tp-sec-note">{{ . }}</p>{{ end }}
-              </div>
-
-              <ul class="tp-rows">
-                {{ range .courses }}
-                  <li class="tp-row">
-                    <div class="tp-when">{{ .semester }}</div>
-                    <div>
-                      {{ template "tp-heading" . }}
-                      {{ template "tp-desc" . }}
-                      {{ template "tp-docs" . }}
-                    </div>
-                  </li>
-                {{ end }}
-                {{ range .items }}
-                  <li class="tp-row">
-                    <div class="tp-when">{{ .date }}</div>
-                    <div class="tp-text">{{ .text | markdownify }}</div>
-                  </li>
-                {{ end }}
-                {{ range .guest_lectures }}
-                  <li class="tp-row">
-                    <div class="tp-when">{{ .semester }}</div>
-                    <div>
-                      {{ template "tp-heading" . }}
-                      {{ template "tp-desc" . }}
-                    </div>
-                  </li>
-                {{ end }}
-              </ul>
-            </div>
-          {{ end }}
-        </div>
-      {{ end }}
     </div>
   </div>
 </section>
 
-<script>
-  /* Highlight the sidebar entry for the section in view */
-  (function () {
-    var links = document.querySelectorAll(".tp-side a");
-    if (!("IntersectionObserver" in window) || !links.length) return;
-    var byId = {};
-    links.forEach(function (a) { byId[decodeURIComponent(a.getAttribute("href").slice(1))] = a; });
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          links.forEach(function (a) { a.classList.remove("active"); });
-          var a = byId[e.target.id]; if (a) a.classList.add("active");
-        }
-      });
-    }, { rootMargin: "-30% 0px -60% 0px" });
-    document.querySelectorAll(".tp-sec").forEach(function (s) { obs.observe(s); });
-  })();
-</script>
-
 {{ end }}
 
-{{ define "tp-heading" }}
-  {{ $parts := split .name " – " }}
-  {{ $code := "" }}{{ $title := .name }}
-  {{ if eq (len $parts) 2 }}{{ $code = index $parts 0 }}{{ $title = index $parts 1 }}{{ end }}
-  <div class="tp-head">
-    {{ with $code }}<span class="tp-code">{{ . }}</span>{{ end }}
-    {{ if .url }}<a href="{{ .url | relURL }}" class="tp-title">{{ $title }}</a>{{ else }}<span class="tp-title">{{ $title }}</span>{{ end }}
-    {{ with .mode }}<span class="tp-mode">{{ . }}</span>{{ end }}
+{{ define "tm-title" }}
+  <div>
+    {{ if .url }}<a href="{{ .url | relURL }}" class="tm-title">{{ .name }}</a>{{ else }}<span class="tm-title">{{ .name }}</span>{{ end }}
+    {{ with .mode }}<span class="tm-mode">{{ . }}</span>{{ end }}
   </div>
 {{ end }}
 
-{{ define "tp-docs" }}
+{{ define "tm-docs" }}
   {{ $docs := slice }}
   {{ range .documents }}
     {{ if or (ne (path.Ext .url) ".pdf") (fileExists (printf "static%s" .url)) }}
@@ -238,19 +130,19 @@
     {{ end }}
   {{ end }}
   {{ with $docs }}
-    <div class="tp-docs">
-      <span class="tp-docs-label">Materials</span>
-      {{ range . }}<a href="{{ .url | relURL }}" class="tp-doc{{ if ne (path.Ext .url) ".pdf" }} tp-page{{ end }}" {{ if eq (path.Ext .url) ".pdf" }}target="_blank" rel="noopener"{{ end }}>{{ .label }}</a>{{ end }}
+    <div class="tm-docs">
+      <span class="tm-docs-label">Materials:</span>
+      {{ range $k, $d := . }}{{ if $k }}<span class="tm-sep">·</span>{{ end }}<a href="{{ $d.url | relURL }}" {{ if eq (path.Ext $d.url) ".pdf" }}target="_blank" rel="noopener"{{ end }}>{{ $d.label }}</a>{{ end }}
     </div>
   {{ end }}
 {{ end }}
 
-{{ define "tp-desc" }}
+{{ define "tm-desc" }}
   {{ with .description }}
     {{ if reflect.IsSlice . }}
-      <ul class="tp-bullets">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+      <ul class="tm-bullets">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
     {{ else }}
-      <p class="tp-desc">{{ . }}</p>
+      <p class="tm-desc">{{ . }}</p>
     {{ end }}
   {{ end }}
 {{ end }}
