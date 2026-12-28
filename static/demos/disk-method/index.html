@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example 2: disk method animation</title>
+<meta name="description" content="An interactive 3D animation of the disk method. The region under y = x squared from x = 0 to 1 spins around the x-axis to build a solid of revolution, and a movable slice shows one disk and its radius.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b1a14,#e9f5ef);--muted:light-dark(#4a5a53,#9bb3a8);--panel:light-dark(#f2f7f4,#0b2418);--acc:#ff7a1a;--teal:#00a86b;--line:light-dark(#d5e2db,#1d3b2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:18px 20px 6px;max-width:1240px;margin:auto}
+h1{font-size:clamp(26px,4vw,42px);line-height:1.05;margin:0 0 6px;font-weight:800}
+header p{margin:0;color:var(--muted);max-width:68ch}
+main{max-width:1240px;margin:auto;padding:10px 20px 24px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+#stage{position:relative;height:min(62vh,560px);min-height:340px;border-radius:14px;background:var(--panel);overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.lbl{position:absolute;font-weight:600;font-size:15px;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap}
+aside{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border-radius:14px;padding:14px 16px}
+.card h2{font-size:17px;margin:0 0 8px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+label{display:block;font-size:14px;color:var(--muted);margin-top:10px}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.read{font-size:15px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.read b{font-weight:600}
+.big{font-size:20px;font-weight:800;color:var(--acc)}
+#ans[hidden]{display:none}
+.note{font-size:13px;color:var(--muted)}
+</style>
+<header>
+<h1>Spin y = x² around the x-axis</h1>
+<p>Example 2: the region under y = x² from x = 0 to x = 1 turns about the x-axis. Watch it sweep out a solid, then slide a single disk along the axis.</p>
+</header>
+<main>
+<div id="stage" aria-label="3D view of the region rotating into a solid"></div>
+<aside>
+<div class="card">
+<h2>Rotate the region</h2>
+<div class="row"><button id="play">▶ Play</button><button id="reset" class="ghost">Reset</button></div>
+<label for="ang">Angle turned: <span id="angv">0°</span></label>
+<input id="ang" type="range" min="0" max="360" step="1" value="0">
+</div>
+<div class="card">
+<h2>Look at one slice</h2>
+<div class="row"><button id="slice" class="ghost">Show slice</button></div>
+<label for="sx">Slice position x: <span id="sxv">0.60</span></label>
+<input id="sx" type="range" min="0.05" max="1" step="0.01" value="0.6">
+<div class="read">
+<span>Radius</span><b id="rv">r = x² = 0.36</b>
+<span>Face area</span><b id="av">A(x) = π(x²)² ≈ 0.41</b>
+</div>
+</div>
+<div class="card">
+<h2>Total volume</h2>
+<button id="show" class="ghost">Show the integral</button>
+<div id="ans" hidden>
+<p style="margin:10px 0 4px">V = ∫₀¹ π(x²)² dx = ∫₀¹ πx⁴ dx</p>
+<p class="big" style="margin:0">V = π/5 ≈ 0.628</p>
+</div>
+</div>
+<p class="note">Drag the picture to turn the view. Scroll or pinch to zoom.</p>
+</aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const f=x=>x*x, A=0, B=1;
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(40,1,0.01,100);
+cam.position.set(2.2,1.6,3.6);
+const ctl=new THREE.OrbitControls(cam,renderer.domElement);
+ctl.target.set(0.5,0,0);ctl.enableDamping=true;ctl.update();
+scene.add(new THREE.AmbientLight(0xffffff,0.65));
+const dl=new THREE.DirectionalLight(0xffffff,0.6);dl.position.set(2,3,2);scene.add(dl);
+
+// axes
+const axMat=new THREE.LineBasicMaterial({color:0x557766});
+const axis=(a,b)=>{const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a),new THREE.Vector3(...b)]);scene.add(new THREE.Line(g,axMat));};
+axis([-0.3,0,0],[1.5,0,0]);axis([0,-1.2,0],[0,1.3,0]);axis([0,0,-1.2],[0,0,1.2]);
+
+// original curve y = x^2 in the xy-plane
+const cpts=[];for(let i=0;i<=60;i++){const x=A+(B-A)*i/60;cpts.push(new THREE.Vector3(x,f(x),0));}
+scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(cpts),new THREE.LineBasicMaterial({color:0x0b6b4a})));
+const ghost=new THREE.Mesh(regionGeom(0),new THREE.MeshBasicMaterial({color:0x00a86b,transparent:true,opacity:0.18,side:THREE.DoubleSide,depthWrite:false}));
+scene.add(ghost);
+
+// rotating region, swept surface, end cap
+const regMat=new THREE.MeshLambertMaterial({color:0x00a86b,side:THREE.DoubleSide});
+const solMat=new THREE.MeshLambertMaterial({color:0x5fb8e6,transparent:true,opacity:0.55,side:THREE.DoubleSide,depthWrite:false});
+const region=new THREE.Mesh(regionGeom(0),regMat);scene.add(region);
+const skin=new THREE.Mesh(new THREE.BufferGeometry(),solMat);scene.add(skin);
+const cap=new THREE.Mesh(new THREE.BufferGeometry(),solMat);scene.add(cap);
+
+// slice disk
+const sliceMat=new THREE.MeshLambertMaterial({color:0xff7a1a});
+const slice=new THREE.Mesh(new THREE.CylinderGeometry(1,1,0.035,64),sliceMat);
+slice.rotation.z=Math.PI/2;slice.visible=false;scene.add(slice);
+const radLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0x111111}));radLine.visible=false;scene.add(radLine);
+
+function grid(nu,nv,P){
+  const pos=[],idx=[];
+  for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const p=P(i/nu,j/nv);pos.push(p[0],p[1],p[2]);}
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+nv+1;idx.push(a,b,a+1,b,b+1,a+1);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g;
+}
+function regionGeom(t){return grid(50,8,(u,s)=>{const x=A+(B-A)*u,r=s*f(x);return [x,r*Math.cos(t),r*Math.sin(t)];});}
+function skinGeom(t){return grid(50,Math.max(2,Math.round(64*t/(2*Math.PI))),(u,v)=>{const x=A+(B-A)*u,a=v*t;return [x,f(x)*Math.cos(a),f(x)*Math.sin(a)];});}
+function capGeom(t){return grid(8,Math.max(2,Math.round(64*t/(2*Math.PI))),(s,v)=>{const a=v*t,r=s*f(B);return [B,r*Math.cos(a),r*Math.sin(a)];});}
+
+let theta=0,playing=false,showSlice=false,sx=0.6;
+const ang=document.getElementById('ang'),angv=document.getElementById('angv'),playB=document.getElementById('play');
+function setTheta(t){
+  theta=t;
+  region.geometry.dispose();region.geometry=regionGeom(t);
+  skin.geometry.dispose();skin.geometry=t>0.001?skinGeom(t):new THREE.BufferGeometry();
+  cap.geometry.dispose();cap.geometry=t>0.001?capGeom(t):new THREE.BufferGeometry();
+  const d=Math.round(t*180/Math.PI);ang.value=d;angv.textContent=d+'°';
+}
+function setSlice(){
+  const r=f(sx);
+  slice.position.set(sx,0,0);slice.scale.set(Math.max(r,0.001),1,Math.max(r,0.001));
+  slice.visible=showSlice;radLine.visible=showSlice;
+  radLine.geometry.dispose();radLine.geometry=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(sx+0.02,0,0),new THREE.Vector3(sx+0.02,r,0)]);
+  document.getElementById('sxv').textContent=sx.toFixed(2);
+  document.getElementById('rv').textContent='r = x² = '+r.toFixed(2);
+  document.getElementById('av').textContent='A(x) = π(x²)² ≈ '+(Math.PI*r*r).toFixed(2);
+  labels.r.style.display=showSlice?'block':'none';
+}
+ang.addEventListener('input',()=>{playing=false;playB.textContent='▶ Play';setTheta(ang.value*Math.PI/180);});
+playB.addEventListener('click',()=>{if(theta>=2*Math.PI-0.001)setTheta(0);playing=!playing;playB.textContent=playing?'❚❚ Pause':'▶ Play';});
+document.getElementById('reset').addEventListener('click',()=>{playing=false;playB.textContent='▶ Play';setTheta(0);cam.position.set(2.2,1.6,3.6);ctl.target.set(0.5,0,0);ctl.update();});
+const sliceB=document.getElementById('slice');
+sliceB.addEventListener('click',()=>{showSlice=!showSlice;sliceB.textContent=showSlice?'Hide slice':'Show slice';setSlice();});
+document.getElementById('sx').addEventListener('input',e=>{sx=+e.target.value;setSlice();});
+const showB=document.getElementById('show'),ans=document.getElementById('ans');
+showB.addEventListener('click',()=>{ans.hidden=!ans.hidden;showB.textContent=ans.hidden?'Show the integral':'Hide the integral';});
+
+// labels drawn in HTML at projected points
+const mk=t=>{const d=document.createElement('div');d.className='lbl';d.textContent=t;stage.appendChild(d);return d;};
+const labels={x:mk('x'),y:mk('y'),z:mk('z'),c:mk('y = x²'),r:mk('r')};
+labels.r.style.color='var(--acc)';labels.c.style.color='var(--teal)';
+const lp={x:[1.55,0,0],y:[0,1.38,0],z:[0,0,1.28],c:[1.05,1.08,0]};
+function placeLabels(w,h){
+  const put=(el,p)=>{const v=new THREE.Vector3(...p).project(cam);el.style.left=((v.x+1)/2*w)+'px';el.style.top=((1-v.y)/2*h)+'px';};
+  for(const k in lp)put(labels[k],lp[k]);
+  put(labels.r,[sx+0.07,f(sx)/2,0]);
+}
+function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(playing){let t=theta+(reduce?2*Math.PI:dt*1.2);if(t>=2*Math.PI){t=2*Math.PI;playing=false;playB.textContent='▶ Play';}setTheta(t);}
+  ctl.update();renderer.render(scene,cam);placeLabels(stage.clientWidth,stage.clientHeight);
+  requestAnimationFrame(loop);
+}
+setTheta(0);setSlice();requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

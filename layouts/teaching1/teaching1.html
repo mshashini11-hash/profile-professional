@@ -135,7 +135,7 @@
   {{ with $docs }}
     <div class="tm-docs">
       <span class="tm-docs-label">Materials:</span>
-      {{ range $k, $d := . }}{{ if $k }}<span class="tm-sep">·</span>{{ end }}<a href="{{ $d.url | relURL }}" {{ if eq (path.Ext $d.url) ".pdf" }}target="_blank" rel="noopener"{{ end }}>{{ $d.label }}</a>{{ end }}
+      {{ range $k, $d := . }}{{ if $k }}<span class="tm-sep">·</span>{{ end }}<a href="{{ $d.url | relURL }}" {{ if or (eq (path.Ext $d.url) ".pdf") (hasPrefix $d.url "/demos/") }}target="_blank" rel="noopener"{{ end }}>{{ $d.label }}</a>{{ end }}
     </div>
   {{ end }}
 {{ end }}

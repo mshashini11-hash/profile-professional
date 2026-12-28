@@ -108,6 +108,11 @@ universities:
             semester: "Fall 2021"
             description:
               - "Held problem-solving office hours and provided detailed feedback on student work."
+            documents:
+              - label: "Sample Worksheet: The Disk Method"
+                url: "/docs/mth133/disk_method_worksheet.pdf"
+              - label: "3D Disk Method Animation"
+                url: "/demos/disk-method/"
 
       - title: "Curriculum Development"
         ior: false
