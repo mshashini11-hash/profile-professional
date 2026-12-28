@@ -147,22 +147,6 @@ universities:
               - label: "Sample Lesson Plan"
                 url: "/docs/mth234_lesson_plan_functions_of_two_variables.pdf"
 
-          - name: "Quantum Computing Through the Lens of Knot Theory"
-            mode: "New course"
-            semester: "Designed"
-            url: "/teaching1/course-designs/"
-            description:
-              - "Interdisciplinary seminar telling the story of topological quantum computing from knots and braids to quantum gates."
-              - "Built on student-chosen, cumulative projects ending in a poster session."
-
-          - name: "Introduction to Knot Theory"
-            mode: "New course"
-            semester: "Designed"
-            url: "/teaching1/course-designs/"
-            description:
-              - "Mathematics seminar bridging to higher mathematics through knots, invariants, and open problems."
-              - "Hands-on, with string, drawing, KnotInfo, and SnapPy, and a cumulative student-chosen project."
-
           - name: "MTH 124 – Survey of Calculus 1"
             mode: "In-person"
             semester: "Summer 2022"
@@ -209,6 +193,4 @@ universities:
         guest_lectures:
           - name: "LaTeX Workshop (resource person)"
             semester: "2024"
-          - name: "Undergraduate Project Supervision"
-            semester: "Various"
 ---
